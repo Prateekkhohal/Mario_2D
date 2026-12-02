@@ -55,6 +55,7 @@ public class TileTrekGame : MonoBehaviour
     readonly Dictionary<Vector2Int, GameObject> tiles = new Dictionary<Vector2Int, GameObject>();
     Transform level, hills;
     Camera cam;
+    readonly TouchUI ui = new TouchUI { joystick = true }.Button("jump", "JUMP", .87f, .76f, .11f);
     float camX, msgT; string msg = "";
     int Rows => map.Length;
     int Cols { get { int m = 0; foreach (var r in map) m = Mathf.Max(m, r.Length); return m; } }
@@ -198,21 +199,22 @@ public class TileTrekGame : MonoBehaviour
 
     void Update()
     {
+        ui.Update();
         float dt = Mathf.Min(Time.deltaTime, 1 / 30f);
         float viewW = cam.orthographicSize * 2 * cam.aspect;
         if (msgT > 0) msgT -= dt;
 
         if (state != State.Play)
         {
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0) || ui.AnyTap || ui.Down("jump"))
             { score = 0; lives = 3; levelIdx = 0; Load(0); }
             return;
         }
 
-        bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
-        bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
-        bool jump = Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W);
-        bool run = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) || ui.Move.x < -.3f;
+        bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D) || ui.Move.x > .3f;
+        bool jump = Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W) || ui.Held("jump");
+        bool run = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || Mathf.Abs(ui.Move.x) > .85f;
         var p = player;
         float maxV = run ? 8.1f : 5.6f, acc = p.ground ? 44f : 25f;
         if (left) { p.vx = Mathf.Max(p.vx - acc * dt, -maxV); face = -1; }
@@ -288,18 +290,19 @@ public class TileTrekGame : MonoBehaviour
 
     void OnGUI()
     {
+        if (state == State.Play) ui.Draw();
         float h = Screen.height, w = Screen.width;
         G.Text(new Rect(16, 10, 300, 40), "SCORE " + score, .035f);
         G.Text(new Rect(w * .3f, 10, 300, 40), "LIVES " + lives, .035f);
         G.Text(new Rect(w * .5f, 10, 300, 40), "LEVEL " + (levelIdx + 1), .035f);
         if (msgT > 0) G.Text(new Rect(0, h * .3f, w, h * .1f), msg, .07f, TextAnchor.MiddleCenter);
         if (state == State.Play && levelIdx == 0 && camX < 1 && msgT <= 0)
-            G.Text(new Rect(0, h * .1f, w, 40), "←/→ or A/D move · Space/↑ jump · Shift run · stomp walkers · bump $ crates · reach the flag", .028f, TextAnchor.UpperCenter);
+            G.Text(new Rect(0, h * .1f, w, 40), (TouchUI.Enabled ? "Stick move (push fully to run) · JUMP" : "A D / Left Right move · Space / W jump · Shift run") + " · stomp walkers · bump $ crates · reach the flag", .028f, TextAnchor.UpperCenter);
         if (state != State.Play)
         {
             G.Dim();
             G.Text(new Rect(0, h * .38f, w, h * .1f), state == State.Won ? "YOU WIN!" : "GAME OVER", .08f, TextAnchor.MiddleCenter);
-            G.Text(new Rect(0, h * .5f, w, h * .06f), "Score " + score + " · press Enter / Space to play again", .035f, TextAnchor.MiddleCenter);
+            G.Text(new Rect(0, h * .5f, w, h * .06f), "Score " + score + (TouchUI.Enabled ? " · tap to play again" : " · press Enter / Space to play again"), .035f, TextAnchor.MiddleCenter);
         }
     }
 }
