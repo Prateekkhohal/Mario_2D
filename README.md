@@ -1,5 +1,18 @@
 # Mario 2D Replica
 
+## ▶ Play in your browser
+**[prateekkhohal.github.io/Mario_2D](https://prateekkhohal.github.io/Mario_2D/)** (no install, desktop browser)
+
+**Tile Trek**: a tile-based side-scrolling platformer rebuilt in **Unity 6** and exported to **WebGL**, with its own original character, art and levels.
+- **←/→ or A/D** move, **Shift** run, **Space/↑** jump (hold for higher)
+- Stomp the walkers, bump **$** crates from below for coins, break bricks, avoid spike pits and reach the flag. Two levels, three lives.
+
+How it is built: axis-separated AABB-vs-tile-grid collision, variable jump height, ledge-aware patrol AI, a camera that only scrolls forward with parallax hills, and levels defined as text grids. The web project is in [`Unity6-WebGL/`](Unity6-WebGL/), and the WebGL build is served from [`docs/`](docs/). Rebuild with **Build → WebGL** in the editor, or headless:
+```
+Unity -batchmode -quit -projectPath Unity6-WebGL -buildTarget WebGL -executeMethod WebGLBuilder.Build -outDir ../docs
+```
+The original 2D Unity project is at the repo root.
+
 ## Summary:
 This project is a replica of the original Mario 2D game, aiming to recreate the nostalgic gaming experience while incorporating modern enhancements and optimizations. It features classic gameplay mechanics, iconic characters, and familiar level designs, offering both a trip down memory lane for long-time fans and an introduction to the timeless charm of Mario for newcomers.
 
