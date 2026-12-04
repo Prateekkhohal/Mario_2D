@@ -3,15 +3,26 @@
 ## ▶ Play in your browser
 **[prateekkhohal.github.io/Mario_2D](https://prateekkhohal.github.io/Mario_2D/)** (no install, desktop browser)
 
-**Tile Trek**: a tile-based side-scrolling platformer rebuilt in **Unity 6** and exported to **WebGL**, with its own original character, art and levels.
-- **←/→ or A/D** move, **Shift** run, **Space/↑** jump (hold for higher)
-- Stomp the walkers, bump **$** crates from below for coins, break bricks, avoid spike pits and reach the flag. Two levels, three lives.
+**Tile Trek**: a side-scrolling platformer built in **Unity 6** and exported to **WebGL**, with its own original character, art and levels.
 
-How it is built: axis-separated AABB-vs-tile-grid collision, variable jump height, ledge-aware patrol AI, a camera that only scrolls forward with parallax hills, and levels defined as text grids. The web project is in [`Unity6-WebGL/`](Unity6-WebGL/), and the WebGL build is served from [`docs/`](docs/). Rebuild with **Build → WebGL** in the editor, or headless:
+**Controls**
+- **Keyboard:** ←/→ or A/D move, Shift run, Space / ↑ / W jump (hold for higher), Enter or Space to start, R restarts the level from pause, P / Esc pause, M mute
+- **Mouse:** click to start
+- **Touch:** on-screen joystick, JUMP button, II (pause) and SND (mute) buttons
+
+**Features**
+- Responsive movement: coyote time, jump buffer, variable jump height and skid on turns
+- Three hand-built levels with checkpoints, a par-time bonus and three lives per level
+- Readable enemies: stompable walkers and hoppers, and spiked walkers that must be avoided
+- Sunset art direction: six-band sky, sun, three parallax hill layers, squash and stretch
+- Procedural sound effects and a looping chord bed; title, level-clear, game-over and best-score screens
+
+How it is built: axis-separated tile-grid collision, enemies that turn at walls and ledges, checkpoint state snapshots, pooled dust and sparks, and sound generated at start-up.
+
+The web project is in [`Unity6-WebGL/`](Unity6-WebGL/), and the WebGL build is served from [`docs/`](docs/). Rebuild with **Build → WebGL** in the editor, or headless:
 ```
 Unity -batchmode -quit -projectPath Unity6-WebGL -buildTarget WebGL -executeMethod WebGLBuilder.Build -outDir ../docs
 ```
-The original 2D Unity project is at the repo root.
 
 ## Summary:
 This project is a replica of the original Mario 2D game, aiming to recreate the nostalgic gaming experience while incorporating modern enhancements and optimizations. It features classic gameplay mechanics, iconic characters, and familiar level designs, offering both a trip down memory lane for long-time fans and an introduction to the timeless charm of Mario for newcomers.
